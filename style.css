@@ -1,0 +1,133 @@
+body {
+  background-color: black;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  color: white;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  font-weight: bold;
+}
+
+.menu-container {
+  padding: clamp(30px, 8vw, 70px) clamp(20px, 6vw, 70px);
+}
+
+.item-list {
+  list-style: none;
+  position: relative;
+  cursor: pointer;
+  padding: clamp(15px, 3vw, 20px) 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.52);
+  border-top: 1px solid rgba(128, 128, 128, 0.52);
+}
+
+.item-list-text {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.item-list-text-left {
+  display: flex;
+  gap: clamp(15px, 4vw, 30px);
+  padding: 0;
+  margin: 0;
+}
+
+span {
+  line-height: 1;
+}
+
+.item-list-text-left > span:first-child {
+  padding-right: clamp(20px, 5vw, 40px);
+  font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+}
+
+.item-list-text > span {
+  margin-left: auto;
+  font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+}
+
+.item-list-image-container {
+  position: absolute;
+  top: clamp(30px, 8vw, 50px);
+  right: 0px;
+  width: clamp(250px, 50vw, 600px);
+  z-index: -1;
+}
+
+.item-list-image {
+  object-fit: cover;
+  width: 100%;
+  opacity: 0;
+}
+
+/* Media Queries para mejor control en dispositivos específicos */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 768px) {
+  .menu-container {
+    padding: 40px 30px;
+  }
+  
+  .item-list-image-container {
+    width: 60vw;
+    top: 35px;
+  }
+  
+  .item-list-text-left {
+    gap: 20px;
+  }
+  
+  .item-list-text-left > span:first-child {
+    padding-right: 25px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  * {
+    font-size: clamp(1.2rem, 6vw, 1.8rem);
+  }
+  
+  .menu-container {
+    padding: 30px 20px;
+  }
+  
+  .item-list {
+    padding: 12px 0;
+  }
+  
+  .item-list-text-left {
+    gap: 15px;
+  }
+  
+  .item-list-text-left > span:first-child {
+    padding-right: 15px;
+    font-size: clamp(0.6rem, 3.5vw, 0.8rem);
+  }
+  
+  .item-list-text > span {
+    font-size: clamp(0.6rem, 3.5vw, 0.8rem);
+  }
+  
+  .item-list-image-container {
+    width: 70vw;
+    top: 25px;
+  }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 320px) {
+  .menu-container {
+    padding: 25px 15px;
+  }
+  
+  .item-list-image-container {
+    width: 75vw;
+  }
+}
